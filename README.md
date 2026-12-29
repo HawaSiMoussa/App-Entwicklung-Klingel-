@@ -14,4 +14,5 @@ Mit Klingel wird die eigene Nachbarschaft zu einem Ort des Austauschs und Vertra
 Klingel verbindet Menschen, erleichtert den Austausch und stärkt das Miteinander direkt vor der eigenen Haustür.
 
 **Denn eine gute Nachbarschaft beginnt mit einem einfachen Klingeln**
+
 Team: Hawa Si Moussa, Narin Edebali
