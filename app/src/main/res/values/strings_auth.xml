@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte für Login, Registrierung, Passwort-Reset und Einstellungen -->
+<resources>
+    <string name="auth_email">E-Mail</string>
+    <string name="auth_password">Passwort</string>
+    <string name="auth_login">Anmelden</string>
+    <string name="auth_register">Registrieren</string>
+    <string name="auth_back">Zurück</string>
+    <string name="start_title">Hallo bei Klingel!</string>
+    <string name="start_text">Verlorenes wiederfinden und Nachbarn helfen. Melde dich an oder erstelle ein Konto.</string>
+    <string name="login_text">Schön, dass du wieder da bist.</string>
+    <string name="login_forgot_password">Passwort vergessen?</string>
+    <string name="login_no_account">Noch kein Konto? Registrieren</string>
+    <string name="register_text">Erstelle dein Konto mit E-Mail und Passwort.</string>
+    <string name="register_password_confirm">Passwort bestätigen</string>
+    <string name="register_has_account">Schon ein Konto? Anmelden</string>
+    <string name="reset_title">Passwort zurücksetzen</string>
+    <string name="auth_reset_sent">Falls es zu dieser Adresse ein Konto gibt, ist die Mail unterwegs. Schau auch im Spam-Ordner nach.</string>
+    <string name="auth_verification_sent">Konto erstellt. Bitte bestätige den Link in deiner E-Mail.</string>
+    <string name="auth_verification_failed">Konto erstellt, aber die Bestätigungsmail konnte nicht gesendet werden.</string>
+    <string name="auth_login_again">Bitte melde dich erneut an.</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_email_verified">E-Mail bestätigt</string>
+    <string name="settings_email_not_verified">E-Mail noch nicht bestätigt</string>
+    <string name="settings_reset_sent">Wir haben dir eine Mail zum Zurücksetzen geschickt.</string>
+    <string name="settings_logout">Abmelden</string>
+    <string name="settings_cancel">Abbrechen</string>
+    <string name="settings_delete_title">Profil löschen?</string>
+    <string name="settings_delete_message">Dein Konto wird endgültig gelöscht. Gib zur Bestätigung dein Passwort ein.</string>
+    <string name="settings_delete_confirm">Profil löschen</string>
+    <string name="settings_delete_success">Dein Profil wurde gelöscht.</string>
+    <string name="auth_error_email">Bitte gib eine gültige E-Mail-Adresse ein.</string>
+    <string name="auth_error_password_empty">Bitte gib dein Passwort ein.</string>
+    <string name="auth_error_password_short">Das Passwort braucht mindestens 8 Zeichen.</string>
+    <string name="auth_error_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="auth_error_wrong_credentials">E-Mail oder Passwort ist falsch.</string>
+    <string name="auth_error_email_in_use">Zu dieser E-Mail-Adresse gibt es schon ein Konto.</string>
+    <string name="auth_error_network">Keine Verbindung. Bitte prüfe dein Internet.</string>
+    <string name="auth_error_unknown">Das hat nicht geklappt. Bitte versuche es erneut.</string>
+</resources>
