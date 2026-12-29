@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "210179644652",
+    "project_id": "klingel-c5131",
+    "storage_bucket": "klingel-c5131.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:210179644652:android:c25c072e0f4afe708299c9",
+        "android_client_info": {
+          "package_name": "com.example.klingel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1eNCmGTu9l9gIfULh_rfDVbUYLGnk0qc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
