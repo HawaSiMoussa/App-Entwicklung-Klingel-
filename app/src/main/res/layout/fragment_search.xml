@@ -35,6 +35,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="Suchen" />
+        android:text="Suchen"
+        android:backgroundTint="#008F8C"
+        android:textColor="#FFFFFF" />
 
 </LinearLayout>
