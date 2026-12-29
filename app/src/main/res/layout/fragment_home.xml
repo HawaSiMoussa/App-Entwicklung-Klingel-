@@ -1,49 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F2FAF9"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
+
+        <!-- Begrüßung -->
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Willkommen bei Klingel!"
-            android:textSize="26sp"
+            android:text="WILLKOMMEN"
+            android:textColor="#008F8C"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textColor="?attr/colorOnSurface" />
+            android:letterSpacing="0.08" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Finde verlorene Gegenstände in deiner Nachbarschaft oder hilf anderen dabei, ihre Sachen wiederzufinden."
-            android:textSize="16sp"
-            android:textColor="?attr/colorOnSurface" />
+            android:text="Hallo bei Klingel!"
+            android:textColor="#183B3A"
+            android:textSize="27sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="Neueste Beiträge"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="?attr/colorOnSurface" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:padding="20dp"
-            android:background="?attr/colorSurfaceVariant"
-            android:text="Hier werden später die neuesten Beiträge angezeigt."
+            android:layout_marginTop="10dp"
+            android:text="Verloren oder gefunden? Hilf mit, verlorene Gegenstände in deiner Nachbarschaft wiederzufinden."
+            android:textColor="#526B69"
             android:textSize="15sp"
-            android:textColor="?attr/colorOnSurface" />
+            android:lineSpacingExtra="4dp" />
+
+        <!-- Informationsbereich -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            app:cardBackgroundColor="#DDF3F1"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Gemeinsam helfen"
+                    android:textColor="#006E6B"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Ein verlorener Schlüssel, eine Tasche oder ein anderes Fundstück: Jeder kann dazu beitragen, dass Gegenstände zu ihren Besitzern zurückfinden."
+                    android:textColor="#365C59"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="3dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Neueste Beiträge -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="Neueste Beiträge"
+            android:textColor="#183B3A"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Fundstücke aus deiner Umgebung"
+            android:textColor="#66817E"
+            android:textSize="13sp" />
+
+        <!-- Bereich für spätere Beiträge -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:strokeColor="#DCEBE9"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Noch keine Beiträge vorhanden"
+                    android:textColor="#183B3A"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Hier werden später verlorene und gefundene Gegenstände aus deiner Umgebung angezeigt."
+                    android:textColor="#66817E"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:text="Klingel – Gemeinsam Verlorenes wiederfinden"
+            android:textColor="#829795"
+            android:textSize="12sp" />
 
     </LinearLayout>
 
