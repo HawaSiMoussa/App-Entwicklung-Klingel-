@@ -1,6 +1,7 @@
 package com.example.klingel;
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -11,6 +12,13 @@ public class ProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_profile);
+
+        // Öffnet die Einstellungen (Passwort zurücksetzen, Abmelden, Profil löschen)
+        TextView settingsButton = findViewById(R.id.settingsButton);
+        settingsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, SettingsActivity.class);
+            startActivity(intent);
+        });
 
         BottomNavigationView bottomNavigation =
                 findViewById(R.id.bottom_navigation);

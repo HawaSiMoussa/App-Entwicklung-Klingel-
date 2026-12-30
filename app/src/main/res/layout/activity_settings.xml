@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/klingel_background"
     android:fillViewport="true"
+    android:fitsSystemWindows="true"
     android:theme="@style/ThemeOverlay.Klingel.Auth">
 
     <LinearLayout
