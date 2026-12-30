@@ -1,16 +1,7 @@
 package com.example.klingel;
-
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
-import androidx.navigation.ui.NavigationUI;
-
 import com.example.klingel.databinding.ActivityMainBinding;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -20,43 +11,46 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        EdgeToEdge.enable(this);
-
         ActivityMainBinding binding =
                 ActivityMainBinding.inflate(getLayoutInflater());
 
         setContentView(binding.getRoot());
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
-            Insets systemBars =
-                    insets.getInsets(WindowInsetsCompat.Type.systemBars());
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottom_navigation);
 
-            v.setPadding(
-                    systemBars.left,
-                    systemBars.top,
-                    systemBars.right,
-                    systemBars.bottom
-            );
+        bottomNavigation.setSelectedItemId(R.id.homeFragment);
 
-            return insets;
+        bottomNavigation.setOnItemSelectedListener(item -> {
+
+            int id = item.getItemId();
+
+            if (id == R.id.homeFragment) {
+                return true;
+
+            } else if (id == R.id.searchFragment) {
+
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        SearchActivity.class
+                );
+
+                startActivity(intent);
+                return true;
+
+            } else if (id == R.id.profileFragment) {
+
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        ProfileActivity.class
+                );
+
+                startActivity(intent);
+                return true;
+            }
+
+            return false;
         });
-
-        NavHostFragment navHostFragment =
-                (NavHostFragment) getSupportFragmentManager()
-                        .findFragmentById(R.id.nav_host_fragment_content_main);
-
-        if (navHostFragment != null) {
-
-            NavController navController =
-                    navHostFragment.getNavController();
-
-            BottomNavigationView bottomNavigation =
-                    findViewById(R.id.bottom_navigation);
-
-            NavigationUI.setupWithNavController(
-                    bottomNavigation,
-                    navController
-            );
-        }
     }
 }
+
