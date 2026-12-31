@@ -14,7 +14,6 @@
         android:padding="20dp">
 
         <!-- Begrüßung -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -43,11 +42,14 @@
             android:lineSpacingExtra="4dp" />
 
         <!-- Informationsbereich -->
-            <LinearLayout
-                android:id="@+id/listePosts"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            app:cardBackgroundColor="#DDF3F1"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -77,7 +79,6 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Neueste Beiträge und Beitrag erstellen -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -105,8 +106,7 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:minWidth="0dp"
-                android:backgroundTint="#008F8C"
-                android:contentDescription="Beitrag erstellen" />
+                android:backgroundTint="#008F8C" />
 
         </LinearLayout>
 
@@ -118,47 +118,12 @@
             android:textColor="#66817E"
             android:textSize="13sp" />
 
-        <!-- Bereich für spätere Beiträge -->
-
-        <com.google.android.material.card.MaterialCardView
+        <!-- Hier erscheinen die Beiträge -->
+        <LinearLayout
+            android:id="@+id/listePosts"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#FFFFFF"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="1dp"
-            app:strokeColor="#DCEBE9"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="28dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Noch keine Beiträge vorhanden"
-                    android:textColor="#183B3A"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:gravity="center" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Hier werden später verlorene und gefundene Gegenstände aus deiner Umgebung angezeigt."
-                    android:textColor="#66817E"
-                    android:textSize="13sp"
-                    android:gravity="center"
-                    android:lineSpacingExtra="3dp" />
-
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
+            android:orientation="vertical" />
 
         <TextView
             android:layout_width="match_parent"

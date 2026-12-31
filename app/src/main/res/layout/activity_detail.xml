@@ -1,0 +1,28 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <EditText android:id="@+id/editTitel" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/editBeschreibung" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/editAdresse" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <Button android:id="@+id/buttonLike" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gefällt mir" />
+        <Button android:id="@+id/buttonMerken" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Speichern / Entfernen" />
+        <Button android:id="@+id/buttonTeilen" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Teilen" />
+
+        <LinearLayout
+            android:id="@+id/bereichEigen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <Button android:id="@+id/buttonSpeichern" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Änderungen speichern" />
+            <Button android:id="@+id/buttonLoeschen" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Löschen" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
