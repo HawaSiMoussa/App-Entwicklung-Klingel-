@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Farben und Stile für Login, Registrierung und Einstellungen -->
+<resources>
+    <!-- Dieselben Farbwerte wie auf der Home-Seite -->
+    <color name="klingel_primary">#006E6B</color>
+    <color name="klingel_background">#F2FAF9</color>
+    <color name="klingel_title">#183B3A</color>
+    <color name="klingel_text">#526B69</color>
+    <color name="klingel_error">#B3261E</color>
+
+    <!-- Färbt Buttons und Eingabefelder türkis, auch wenn das Handy im Dark Mode ist -->
+    <style name="ThemeOverlay.Klingel.Auth" parent="">
+        <item name="colorPrimary">@color/klingel_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/klingel_title</item>
+        <item name="colorOnSurfaceVariant">@color/klingel_text</item>
+        <item name="colorOutline">@color/klingel_text</item>
+        <item name="colorError">@color/klingel_error</item>
+        <item name="android:textColorPrimary">@color/klingel_title</item>
+        <item name="android:textColorSecondary">@color/klingel_text</item>
+        <item name="toolbarStyle">@style/Widget.Klingel.Toolbar</item>
+    </style>
+
+    <style name="Widget.Klingel.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.Klingel.Button.Danger" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/klingel_error</item>
+    </style>
+
+    <style name="Text.Klingel.Title" parent="">
+        <item name="android:textColor">@color/klingel_title</item>
+        <item name="android:textSize">27sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Klingel.Subtitle" parent="">
+        <item name="android:textColor">@color/klingel_title</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Klingel.Body" parent="">
+        <item name="android:textColor">@color/klingel_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>
