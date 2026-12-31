@@ -48,7 +48,9 @@
             android:text="Suchen"
             android:backgroundTint="#008F8C"
             android:textColor="#FFFFFF" />
-
+        <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:id="@+id/listePosts" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </ScrollView>
     </LinearLayout>
 
     <include

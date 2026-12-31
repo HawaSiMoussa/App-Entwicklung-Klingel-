@@ -13,7 +13,6 @@
         android:padding="24dp">
 
         <!-- Zurück zu Home -->
-
         <Button
             android:id="@+id/buttonBackHome"
             android:layout_width="wrap_content"
@@ -26,7 +25,6 @@
             android:layout_marginBottom="16dp" />
 
         <!-- Überschrift -->
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +70,7 @@
             android:id="@+id/inputPostDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Gegenstand beschreiben"
+            android:hint="Gesucht oder gefunden? Gegenstand beschreiben"
             android:inputType="textCapSentences|textMultiLine"
             android:minLines="3"
             android:gravity="top"
@@ -91,26 +89,6 @@
             android:hint="Adresse eingeben"
             android:inputType="textCapSentences"
             android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Foto"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/buttonSelectPhoto"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Foto hochladen"
-            android:layout_marginTop="8dp" />
-
-        <TextView
-            android:id="@+id/textPhotoName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Noch kein Foto ausgewählt"
-            android:layout_marginBottom="24dp" />
 
         <Button
             android:id="@+id/buttonSavePost"

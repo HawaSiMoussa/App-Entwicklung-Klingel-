@@ -43,15 +43,11 @@
             android:lineSpacingExtra="4dp" />
 
         <!-- Informationsbereich -->
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            app:cardBackgroundColor="#DDF3F1"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
+            <LinearLayout
+                android:id="@+id/listePosts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <LinearLayout
                 android:layout_width="match_parent"

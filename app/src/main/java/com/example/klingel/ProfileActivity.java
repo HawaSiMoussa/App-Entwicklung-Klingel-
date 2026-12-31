@@ -1,7 +1,9 @@
 package com.example.klingel;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Base64;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -10,11 +12,16 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.google.firebase.firestore.Transaction;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -42,6 +49,7 @@ public class ProfileActivity extends AppCompatActivity {
         profileName = findViewById(R.id.profileName);
         TextView profileEmail = findViewById(R.id.profileEmail);
         TextView settingsButton = findViewById(R.id.settingsButton);
+        TextView myPostsButton = findViewById(R.id.myPostsButton);
 
         inputFirstName = findViewById(R.id.inputFirstName);
         inputLastName = findViewById(R.id.inputLastName);
@@ -50,84 +58,90 @@ public class ProfileActivity extends AppCompatActivity {
 
         if (user != null) {
             String email = user.getEmail();
-
-            profileEmail.setText(
-                    email != null ? email : "Keine E-Mail vorhanden"
-            );
-
+            profileEmail.setText(email != null ? email : "Keine E-Mail vorhanden");
             loadProfile();
         } else {
-            Toast.makeText(this,
-                    "Bitte melde dich zuerst an.",
+            Toast.makeText(ProfileActivity.this, "Bitte melde dich zuerst an.",
                     Toast.LENGTH_LONG).show();
         }
 
-        saveProfileButton.setOnClickListener(v -> saveProfile());
+        saveProfileButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveProfile();
+            }
+        });
 
-        settingsButton.setOnClickListener(v ->
-                startActivity(new Intent(
-                        ProfileActivity.this,
-                        SettingsActivity.class
-                ))
-        );
+        settingsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(ProfileActivity.this, SettingsActivity.class));
+            }
+        });
 
-        BottomNavigationView bottomNavigation =
-                findViewById(R.id.bottom_navigation);
+        myPostsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(ProfileActivity.this, OwnPostsActivity.class));
+            }
+        });
 
+        BottomNavigationView bottomNavigation = findViewById(R.id.bottom_navigation);
         bottomNavigation.setSelectedItemId(R.id.profileFragment);
 
-        bottomNavigation.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
+        bottomNavigation.setOnItemSelectedListener(new BottomNavigationView.OnItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(MenuItem item) {
+                int id = item.getItemId();
 
-            if (id == R.id.homeFragment) {
-                startActivity(new Intent(
-                        ProfileActivity.this,
-                        MainActivity.class
-                ));
-                finish();
-                return true;
-
-            } else if (id == R.id.searchFragment) {
-                startActivity(new Intent(
-                        ProfileActivity.this,
-                        SearchActivity.class
-                ));
-                finish();
-                return true;
-
-            } else if (id == R.id.profileFragment) {
-                return true;
+                if (id == R.id.addFragment) {
+                    startActivity(new Intent(ProfileActivity.this, CreatePostActivity.class));
+                    return false;
+                } else if (id == R.id.homeFragment) {
+                    startActivity(new Intent(ProfileActivity.this, MainActivity.class));
+                    finish();
+                    return true;
+                } else if (id == R.id.searchFragment) {
+                    startActivity(new Intent(ProfileActivity.this, SearchActivity.class));
+                    finish();
+                    return true;
+                } else if (id == R.id.profileFragment) {
+                    return true;
+                }
+                return false;
             }
-
-            return false;
         });
     }
 
     private void loadProfile() {
-        DocumentReference userRef =
-                db.collection("users").document(user.getUid());
+        DocumentReference userRef = db.collection("users").document(user.getUid());
 
-        userRef.get().addOnSuccessListener(document -> {
-            if (document.exists()) {
-                String firstName = document.getString("vorname");
-                String lastName = document.getString("nachname");
-                String wohnId = document.getString("wohnId");
+        userRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
+            @Override
+            public void onSuccess(DocumentSnapshot document) {
+                if (document.exists()) {
+                    String firstName = document.getString("vorname");
+                    String lastName = document.getString("nachname");
+                    String wohnId = document.getString("wohnId");
 
-                inputFirstName.setText(firstName != null ? firstName : "");
-                inputLastName.setText(lastName != null ? lastName : "");
-                inputWohnId.setText(wohnId != null ? wohnId : "");
+                    inputFirstName.setText(firstName != null ? firstName : "");
+                    inputLastName.setText(lastName != null ? lastName : "");
+                    inputWohnId.setText(wohnId != null ? wohnId : "");
 
-                if (firstName != null && lastName != null) {
-                    profileName.setText(firstName + " " + lastName);
+                    if (firstName != null && lastName != null) {
+                        profileName.setText(firstName + " " + lastName);
+                    }
+
+                    lockProfileFields();
                 }
-
-                lockProfileFields();
             }
-        }).addOnFailureListener(error ->
-                Toast.makeText(this,
-                        "Profil konnte nicht geladen werden.",
-                        Toast.LENGTH_LONG).show()
-        );
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(Exception error) {
+                Toast.makeText(ProfileActivity.this, "Profil konnte nicht geladen werden.",
+                        Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void saveProfile() {
@@ -135,80 +149,72 @@ public class ProfileActivity extends AppCompatActivity {
             return;
         }
 
-        String firstName = inputFirstName.getText().toString().trim();
-        String lastName = inputLastName.getText().toString().trim();
-        String wohnId = inputWohnId.getText().toString().trim();
+        final String firstName = inputFirstName.getText().toString().trim();
+        final String lastName = inputLastName.getText().toString().trim();
+        final String wohnId = inputWohnId.getText().toString().trim();
 
         if (firstName.isEmpty() || lastName.isEmpty() || wohnId.isEmpty()) {
-            Toast.makeText(this,
-                    "Bitte fülle alle drei Felder aus.",
+            Toast.makeText(ProfileActivity.this, "Bitte fülle alle drei Felder aus.",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        String normalizedWohnId =
-                wohnId.toUpperCase(Locale.ROOT);
-
         String encodedWohnId = Base64.encodeToString(
-                normalizedWohnId.getBytes(StandardCharsets.UTF_8),
-                Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP
-        );
+                wohnId.toUpperCase(Locale.ROOT).getBytes(StandardCharsets.UTF_8),
+                Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
 
-        DocumentReference userRef =
-                db.collection("users").document(user.getUid());
-
-        DocumentReference wohnIdRef =
-                db.collection("wohnIds").document(encodedWohnId);
+        final DocumentReference userRef = db.collection("users").document(user.getUid());
+        final DocumentReference wohnIdRef = db.collection("wohnIds").document(encodedWohnId);
 
         saveProfileButton.setEnabled(false);
 
-        db.runTransaction(transaction -> {
-            com.google.firebase.firestore.DocumentSnapshot userDocument =
-                    transaction.get(userRef);
+        db.runTransaction(new Transaction.Function<Boolean>() {
+            @Override
+            public Boolean apply(Transaction transaction) throws FirebaseFirestoreException {
+                DocumentSnapshot userDocument = transaction.get(userRef);
+                DocumentSnapshot wohnIdDocument = transaction.get(wohnIdRef);
 
-            com.google.firebase.firestore.DocumentSnapshot wohnIdDocument =
-                    transaction.get(wohnIdRef);
+                if (userDocument.exists() || wohnIdDocument.exists()) {
+                    return false;
+                }
 
-            if (userDocument.exists() || wohnIdDocument.exists()) {
-                return false;
+                Map<String, Object> profile = new HashMap<>();
+                profile.put("vorname", firstName);
+                profile.put("nachname", lastName);
+                profile.put("wohnId", wohnId);
+                profile.put("uid", user.getUid());
+
+                Map<String, Object> wohnIdClaim = new HashMap<>();
+                wohnIdClaim.put("uid", user.getUid());
+
+                transaction.set(userRef, profile);
+                transaction.set(wohnIdRef, wohnIdClaim);
+                return true;
             }
+        }).addOnSuccessListener(new OnSuccessListener<Boolean>() {
+            @Override
+            public void onSuccess(Boolean saved) {
+                saveProfileButton.setEnabled(true);
 
-            Map<String, Object> profile = new HashMap<>();
-            profile.put("vorname", firstName);
-            profile.put("nachname", lastName);
-            profile.put("wohnId", wohnId);
-            profile.put("uid", user.getUid());
-
-            Map<String, Object> wohnIdClaim = new HashMap<>();
-            wohnIdClaim.put("uid", user.getUid());
-
-            transaction.set(userRef, profile);
-            transaction.set(wohnIdRef, wohnIdClaim);
-
-            return true;
-
-        }).addOnSuccessListener(saved -> {
-            saveProfileButton.setEnabled(true);
-
-            if (saved) {
-                profileName.setText(firstName + " " + lastName);
-                lockProfileFields();
-
-                Toast.makeText(this,
-                        "Deine Angaben wurden gespeichert.",
-                        Toast.LENGTH_LONG).show();
-            } else {
-                Toast.makeText(this,
-                        "Dein Profil existiert bereits oder diese Wohn-ID ist vergeben.",
+                if (saved) {
+                    profileName.setText(firstName + " " + lastName);
+                    lockProfileFields();
+                    Toast.makeText(ProfileActivity.this, "Deine Angaben wurden gespeichert.",
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(ProfileActivity.this,
+                            "Dein Profil existiert bereits oder diese Wohn-ID ist vergeben.",
+                            Toast.LENGTH_LONG).show();
+                }
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(Exception error) {
+                saveProfileButton.setEnabled(true);
+                Toast.makeText(ProfileActivity.this,
+                        "Speichern fehlgeschlagen: " + error.getMessage(),
                         Toast.LENGTH_LONG).show();
             }
-
-        }).addOnFailureListener(error -> {
-            saveProfileButton.setEnabled(true);
-
-            Toast.makeText(this,
-                    "Speichern fehlgeschlagen: " + error.getMessage(),
-                    Toast.LENGTH_LONG).show();
         });
     }
 
