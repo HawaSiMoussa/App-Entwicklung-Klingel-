@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2FAF9"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Zurück zu Home -->
+
+        <Button
+            android:id="@+id/buttonBackHome"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="← Zurück"
+            android:textSize="15sp"
+            android:textAllCaps="false"
+            android:textColor="#008F8C"
+            android:backgroundTint="#DDF3F1"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Überschrift -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Beitrag erstellen"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#183B3A"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Titel"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputPostTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Titel eingeben"
+            android:inputType="textCapSentences"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gegenstand auswählen"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerPostCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Beschreibung"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputPostDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Gegenstand beschreiben"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:gravity="top"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Adresse"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/inputPostLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Adresse eingeben"
+            android:inputType="textCapSentences"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Foto"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/buttonSelectPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Foto hochladen"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/textPhotoName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Noch kein Foto ausgewählt"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/buttonSavePost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Beitrag veröffentlichen" />
+
+    </LinearLayout>
+
+</ScrollView>

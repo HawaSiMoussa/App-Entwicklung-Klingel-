@@ -80,16 +80,39 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Neueste Beiträge -->
+        <!-- Neueste Beiträge und Beitrag erstellen -->
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="30dp"
-            android:text="Neueste Beiträge"
-            android:textColor="#183B3A"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Neueste Beiträge"
+                android:textColor="#183B3A"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/buttonCreatePost"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="+ Beitrag erstellen"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:minWidth="0dp"
+                android:backgroundTint="#008F8C"
+                android:contentDescription="Beitrag erstellen" />
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
