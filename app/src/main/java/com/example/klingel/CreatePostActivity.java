@@ -79,13 +79,11 @@ public class CreatePostActivity extends AppCompatActivity {
 
         String[] categories = {
                 "Bitte auswählen",
-                "Schlüssel",
-                "Geldbörse",
-                "Handy",
-                "Tasche",
-                "Kleidung",
-                "Dokumente",
-                "Sonstiges"
+                "Elektronische Geräte",
+                "Schlüssel und Zugangsmittel",
+                "Kleidung und Accessoires",
+                "Dokumente und Karten",
+                "Sonstiges / Alltagsgegenstände etc."
         };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(
