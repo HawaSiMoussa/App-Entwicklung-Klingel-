@@ -53,6 +53,11 @@ public final class AuthHelper {
         return check(field, !password.isEmpty(), R.string.auth_error_password_empty);
     }
 
+    /** Prüft Pflichtfelder wie Vorname, Nachname und Wohn-ID. */
+    public static boolean checkFilled(TextInputLayout field, String text) {
+        return check(field, !text.isEmpty(), R.string.auth_error_field_empty);
+    }
+
     public static boolean checkMatch(TextInputLayout field, String password, String confirmation) {
         return check(field, password.equals(confirmation), R.string.auth_error_password_mismatch);
     }
